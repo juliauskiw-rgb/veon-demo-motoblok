@@ -1,4 +1,5 @@
 ---
+import geoCyr from "../assets/fonts/geologica-cyrillic-wght-normal.woff2?url";
 import Base from "../layouts/Base.astro";
 import Section from "../components/Section.astro";
 import Heading from "../components/Heading.astro";
@@ -25,7 +26,7 @@ const jsonld = {
 ---
 <Base lang="uk" title={title} description={description}>
   <Fragment slot="head">
-    <link rel="preload" href="/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geoCyr} as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
   </Fragment>
   <SiteHeader slot="header" />
