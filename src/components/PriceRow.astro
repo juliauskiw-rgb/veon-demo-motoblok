@@ -1,0 +1,14 @@
+---
+import { phones } from "../data/site";
+interface Props { name: string; price: string; old?: string }
+const { name, price, old } = Astro.props;
+---
+<li class="price-row" data-reveal>
+  <div class="ph" role="img" aria-label="Місце для зображення клієнта"><span>зображення клієнта</span></div>
+  <h3 class="h h3 price-row__name">{name}</h3>
+  <p class="price-row__price">
+    {old && <s class="price-row__old"><span class="visually-hidden">Стара ціна </span>{old} ₴</s>}
+    <span class:list={["price-row__now", old && "is-sale"]}>{old && <span class="visually-hidden">Акційна ціна </span>}{price} ₴</span>
+  </p>
+  <a class="btn btn--outline price-row__cta" href={phones[0].href}>Підібрати з консультантом<span class="visually-hidden"> — {name}</span></a>
+</li>

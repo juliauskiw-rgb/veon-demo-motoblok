@@ -1,0 +1,159 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Heading from "../components/Heading.astro";
+import Icon from "../components/Icon.astro";
+import FutureLink from "../components/FutureLink.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import PhoneColumn from "../components/PhoneColumn.astro";
+import TaskTabs from "../components/TaskTabs.astro";
+import PriceRow from "../components/PriceRow.astro";
+import StickyCall from "../components/StickyCall.astro";
+import { phones, telegram, hours, note, products, brands, cities } from "../data/site";
+const title = "Motoblok — інструмент, садова техніка, зарядні станції";
+const description = "24 156 товарів і 125 брендів: зарядні станції, генератори, мотоблоки, електроінструмент. Доставка Новою поштою по Україні, оплата частинами, сервісний центр.";
+const jsonld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", name: "Motoblok", foundingDate: "2009", telephone: "+380931713479", sameAs: ["https://www.instagram.com/gurkit.ua/", "https://www.youtube.com/@gurkit_ua", "https://www.tiktok.com/@gurkit.ua"] },
+    { "@type": "WebSite", name: "Motoblok", inLanguage: "uk" },
+    { "@type": "Store", name: "GURKIT Луцьк-Рованці", telephone: "+380931713479", address: { "@type": "PostalAddress", streetAddress: "вул. Козацька, 2", addressLocality: "с. Рованці", addressRegion: "Волинська обл.", addressCountry: "UA" },
+      openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday"], opens: "09:00", closes: "19:00" }, { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday","Sunday"], opens: "10:00", closes: "18:00" }] },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href="/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  </Fragment>
+  <SiteHeader slot="header" />
+
+  <Section id="hero" class="hero" rec="W-R001,W-R003,SEO-R001,SEO-R005,SEO-R009">
+    <div class="container hero__grid">
+      <div class="hero__main">
+        <h1 class="h hero__title">Інструмент, садова техніка та автономне живлення — інтернет-магазин Motoblok</h1>
+        <p class="hero__lead">Великий магазин з 2009 року: 24 156 позицій, 125 брендів і склад 4000 м². Скажіть, яку задачу треба вирішити, і ми підберемо техніку.</p>
+        <div class="search">
+          <label class="search__label" for="q">Пошук по каталогу</label>
+          <div class="search__row">
+            <input id="q" class="search__input" type="search" placeholder="Зарядна станція, мотоблок…" autocomplete="off" />
+            <FutureLink note="Пошук по каталогу запрацює в повній версії сайту" class="btn btn--dark search__btn"><Icon name="search" size={20} />Знайти</FutureLink>
+          </div>
+        </div>
+      </div>
+      <PhoneColumn />
+    </div>
+  </Section>
+
+  <Section id="tasks" rec="W-R002" class="block block--tasks" label="Що потрібно зробити?">
+    <div class="container">
+      <Heading class="block__title">Що потрібно зробити?</Heading>
+      <TaskTabs />
+    </div>
+  </Section>
+
+  <Section id="power" rec="W-R004" class="block block--surface">
+    <div class="container">
+      <Heading class="block__title">Світло вдома без перебоїв</Heading>
+      <p class="block__lead">Зарядні станції, ДБЖ, інвертори, сонячні панелі й генератори. Справжні ціни з магазину.</p>
+      <ul class="price-list">
+        {products.map((p) => <PriceRow {...p} />)}
+      </ul>
+      <p class="block__cta"><a class="btn btn--primary" href={phones[0].href}><Icon name="phone" size={20} />Підібрати з консультантом</a><a class="link" href={telegram} target="_blank" rel="noopener">або написати в Telegram</a></p>
+    </div>
+  </Section>
+
+  <Section id="brands" rec="W-R005" class="block">
+    <div class="container">
+      <Heading class="block__title">125 брендів, з них три — напряму</Heading>
+      <ul class="brand-status">
+        <li data-reveal><h3 class="h h3">EMTOP</h3><p>Офіційний імпортер в Україні</p></li>
+        <li data-reveal><h3 class="h h3">Scheppach</h3><p>Дистриб'ютор в Україні</p></li>
+        <li data-reveal><h3 class="h h3">Gretor</h3><p>Власна торгова марка</p></li>
+      </ul>
+      <p class="brand-line__label">Також у каталозі</p>
+      <ul class="brand-line">{brands.map((b) => <li>{b}</li>)}<li>та інші</li></ul>
+      <p class="block__cta"><FutureLink note={note} class="link">Усі бренди</FutureLink></p>
+    </div>
+  </Section>
+
+  <Section id="warehouse" rec="W-R005" class="block block--surface">
+    <div class="container">
+      <Heading class="block__title">Motoblok з 2009 року</Heading>
+      <dl class="passport">
+        <div class="passport__cell passport__cell--year" data-reveal><dt>працюємо</dt><dd>з 2009 року</dd></div>
+        <div class="passport__cell" data-reveal><dt>склад</dt><dd>4000 м²</dd></div>
+        <div class="passport__cell" data-reveal><dt>товарних позицій</dt><dd>24 156</dd></div>
+        <div class="passport__cell" data-reveal><dt>брендів</dt><dd>125</dd></div>
+        <div class="passport__cell passport__cell--wide" data-reveal><dt>постачання</dt><dd>прямий імпорт</dd></div>
+      </dl>
+    </div>
+  </Section>
+
+  <Section id="service" class="block">
+    <div class="container service">
+      <div>
+        <Heading class="block__title">Сервісний центр</Heading>
+        <p class="block__lead">Власний сервісний центр і авторизований сервіс для низки виробників. Техніка не залишається без підтримки після покупки.</p>
+      </div>
+      <div class="service__act">
+        <FutureLink note={note} class="btn btn--primary">Заявка на ремонт</FutureLink>
+        <a class="service__phone" href={phones[0].href}>{phones[0].text}</a>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="stores" rec="SEO-R003" class="block block--dark">
+    <div class="container stores">
+      <div class="stores__head">
+        <Heading class="block__title">Магазини GURKIT</Heading>
+        <p class="block__lead">Шість магазинів у Західній Україні. Подивитися техніку наживо можна в Луцьку, Рівному, Тернополі та Львові.</p>
+        <p class="stores__addr"><strong>Луцьк-Рованці:</strong> Волинська обл., с. Рованці, вул. Козацька, 2. Торгова площа 700 м².</p>
+        <div class="ph ph--dark" role="img" aria-label="Місце для зображення клієнта"><span>зображення клієнта</span></div>
+      </div>
+      <ul class="city-list">
+        {cities.map((c, i) => (
+          <li><FutureLink note={note} class="city-row"><span class="city-row__n">0{i + 1}</span><span class="city-row__name">{c}</span><span class="city-row__arrow" aria-hidden="true">→</span></FutureLink></li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="delivery" class="block">
+    <div class="container">
+      <Heading class="block__title">Доставка і оплата</Heading>
+      <ul class="facts">
+        <li data-reveal><h3 class="h h3">Відправка протягом 24 годин</h3><p>Замовлення передаємо в доставку швидко.</p></li>
+        <li data-reveal><h3 class="h h3">Нова пошта по Україні</h3><p>Доставка 1–3 робочі дні. Частину замовлень возимо власним транспортом.</p></li>
+        <li data-reveal><h3 class="h h3">Оплата онлайн без комісії</h3><p>Також при отриманні.</p></li>
+        <li data-reveal><h3 class="h h3">Оплата частинами</h3><p>ПриватБанк і monobank, до 3 місяців.</p></li>
+      </ul>
+      <p class="block__cta"><FutureLink note={note} class="link">Докладніше про доставку і оплату</FutureLink></p>
+    </div>
+  </Section>
+
+  <Section id="business" class="block block--accent">
+    <div class="container business">
+      <div>
+        <Heading class="block__title">Для бізнесу</Heading>
+        <p class="block__lead">Продаємо юридичним особам і ФОП. Безготівковий розрахунок з ПДВ.</p>
+      </div>
+      <p class="business__act"><a class="btn btn--dark" href={phones[0].href}><Icon name="phone" size={20} />{phones[0].text}</a><a class="btn btn--outline" href={telegram} target="_blank" rel="noopener"><Icon name="telegram" size={20} />Telegram</a></p>
+    </div>
+  </Section>
+
+  <Section id="contacts" class="block">
+    <div class="container contacts">
+      <Heading class="block__title">Контакти</Heading>
+      <ul class="contacts__phones">{phones.map((p) => <li><a href={p.href}>{p.text}</a></li>)}</ul>
+      <p class="contacts__msg"><a class="btn btn--outline" href={telegram} target="_blank" rel="noopener"><Icon name="telegram" size={20} />Telegram</a></p>
+      <dl class="hours hours--page">{hours.map((h) => <div><dt>{h.days}</dt><dd>{h.time}</dd></div>)}</dl>
+    </div>
+  </Section>
+
+  <SiteFooter slot="footer" />
+  <StickyCall />
+  <script src="../scripts/ui.ts"></script>
+</Base>

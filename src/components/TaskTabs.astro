@@ -1,0 +1,25 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { tasks, note } from "../data/site";
+---
+<div class="tasks" data-tabs>
+  <div class="tasks__list" role="tablist" aria-label="Задачі" hidden>
+    {tasks.map((t, i) => (
+      <button class="task-tab" role="tab" type="button" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+        <span class="task-tab__n">0{i + 1}</span>
+        <span class="task-tab__t">{t.title}</span>
+      </button>
+    ))}
+  </div>
+  <div class="tasks__panels">
+    {tasks.map((t, i) => (
+      <div class="task-panel" role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} tabindex="0">
+        <h3 class="h h3 task-panel__title">{t.title}</h3>
+        <p class="task-panel__lead">{t.lead}</p>
+        <ul class="cat-list">
+          {t.items.map((c) => <li><FutureLink note={note} class="cat-link">{c}</FutureLink></li>)}
+        </ul>
+      </div>
+    ))}
+  </div>
+</div>

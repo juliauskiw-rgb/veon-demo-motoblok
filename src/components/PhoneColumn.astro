@@ -1,0 +1,13 @@
+---
+import Icon from "./Icon.astro";
+import { phones, telegram, hours } from "../data/site";
+---
+<aside class="phone-col" aria-label="Консультант">
+  <p class="phone-col__label">Консультант відповість на дзвінок</p>
+  <a class="phone-col__num" href={phones[0].href}>{phones[0].text}</a>
+  <a class="btn btn--dark btn--block" href={phones[0].href}><Icon name="phone" size={20} />Подзвонити</a>
+  <a class="btn btn--outline btn--block" href={telegram} target="_blank" rel="noopener"><Icon name="telegram" size={20} />Написати в Telegram</a>
+  <dl class="hours">
+    {hours.map((h) => <div><dt>{h.days}</dt><dd>{h.time}</dd></div>)}
+  </dl>
+</aside>

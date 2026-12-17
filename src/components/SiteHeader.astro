@@ -1,0 +1,40 @@
+---
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { phones, telegram, note } from "../data/site";
+const nav = [
+  { href: "#tasks", label: "Задачі" },
+  { href: "#service", label: "Сервіс" },
+  { href: "#stores", label: "Магазини" },
+  { href: "#delivery", label: "Доставка і оплата" },
+];
+---
+<header class="site-header" data-header>
+  <div class="container site-header__row">
+    <Logo />
+    <nav class="site-header__nav" aria-label="Основна навігація">
+      <FutureLink note={note} class="nav-link nav-link--catalog">Каталог</FutureLink>
+      {nav.map((n) => <a class="nav-link" href={n.href}>{n.label}</a>)}
+    </nav>
+    <div class="site-header__actions">
+      <a class="header-phone" href={phones[0].href}><Icon name="phone" size={20} /><span>{phones[0].text}</span></a>
+      <a class="btn btn--ghost header-tg" href={telegram} rel="noopener" target="_blank"><Icon name="telegram" size={20} />Telegram</a>
+      <FutureLink note={note} class="icon-btn"><Icon name="cart" size={22} /><span class="visually-hidden">Кошик</span></FutureLink>
+      <FutureLink note={note} class="nav-link lang">рус</FutureLink>
+      <a class="btn btn--primary header-call" href={phones[0].href}><Icon name="phone" size={20} /><span class="visually-hidden">Подзвонити</span></a>
+      <details class="mobile-menu">
+        <summary class="icon-btn" aria-label="Меню"><span class="burger" aria-hidden="true"></span></summary>
+        <div class="mobile-menu__panel">
+          <FutureLink note={note} class="nav-link">Каталог</FutureLink>
+          {nav.map((n) => <a class="nav-link" href={n.href}>{n.label}</a>)}
+          <FutureLink note={note} class="nav-link">Бренди</FutureLink>
+          <FutureLink note={note} class="nav-link">Для бізнесу</FutureLink>
+          <FutureLink note={note} class="nav-link">Блог</FutureLink>
+          <FutureLink note={note} class="nav-link">Кошик</FutureLink>
+          <FutureLink note={note} class="nav-link">Українська / рус</FutureLink>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

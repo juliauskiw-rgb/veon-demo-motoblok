@@ -1,0 +1,6 @@
+---
+interface Props { id?: string; level?: 2 | 3; class?: string }
+const { id, level = 2, class: cls } = Astro.props;
+const Tag = `h${level}` as "h2" | "h3";
+---
+<Tag id={id} class:list={["h", `h${level}`, cls]}><slot /></Tag>

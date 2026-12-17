@@ -1,0 +1,36 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { phones, telegram, socials, hours, note, tasks } from "../data/site";
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div>
+      <h2 class="site-footer__h">Задачі</h2>
+      <ul>{tasks.map((t) => <li><FutureLink note={note}>{t.title}</FutureLink></li>)}</ul>
+    </div>
+    <div>
+      <h2 class="site-footer__h">Сторінки</h2>
+      <ul>
+        <li><FutureLink note={note}>Про нас</FutureLink></li>
+        <li><FutureLink note={note}>Повернення товару</FutureLink></li>
+        <li><FutureLink note={note}>Для бізнесу</FutureLink></li>
+        <li><FutureLink note={note}>Блог</FutureLink></li>
+        <li><FutureLink note={note}>Вхід</FutureLink></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="site-footer__h">Контакти</h2>
+      <ul>
+        {phones.map((p) => <li><a href={p.href}>{p.text}</a></li>)}
+        <li><a href={telegram} target="_blank" rel="noopener">Telegram</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="site-footer__h">Графік</h2>
+      <ul>{hours.map((h) => <li>{h.days}: {h.time}</li>)}</ul>
+      <h2 class="site-footer__h site-footer__h--sub">Канали мережі GURKIT</h2>
+      <ul class="socials">{socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.name}</a></li>)}</ul>
+    </div>
+  </div>
+  <div class="container site-footer__base"><p>© Motoblok, інтернет-магазин. З 2009 року.</p></div>
+</footer>

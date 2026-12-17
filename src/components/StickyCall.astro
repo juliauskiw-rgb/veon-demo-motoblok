@@ -1,0 +1,8 @@
+---
+import Icon from "./Icon.astro";
+import { phones, telegram } from "../data/site";
+---
+<div class="sticky-call" data-sticky aria-label="Швидкий зв'язок">
+  <a class="btn btn--primary" href={phones[0].href}><Icon name="phone" size={20} />Подзвонити</a>
+  <a class="btn btn--dark" href={telegram} target="_blank" rel="noopener"><Icon name="telegram" size={20} />Telegram</a>
+</div>
